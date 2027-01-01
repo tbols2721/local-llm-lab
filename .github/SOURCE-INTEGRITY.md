@@ -6,6 +6,7 @@ The workflow checks tracked UTF-8 first-party text selected by explicit paths:
 - `model_context.py`
 - `tests/`
 - `README.md`
+- `PIPELINE.md`
 It parses Python AST, JSON/notebook structure, TOML and shell syntax; recognizes
 a limited set of high-confidence credential formats with values withheld.
 It validates material manifest paths and metadata shape when applicable.
