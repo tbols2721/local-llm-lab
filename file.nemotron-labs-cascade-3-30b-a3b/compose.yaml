@@ -1,0 +1,70 @@
+name: nemotron-cascade-3
+
+services:
+  model:
+    image: vllm/vllm-openai@sha256:0a51ea5b4ae2dc5d81890e5173f54203d2a3ae0cfffe51b8fd2afd4391bfd967
+    platform: linux/arm64
+    container_name: nemotron-cascade-3
+    restart: "no"
+    init: true
+    user: "1000:0"
+    devices:
+      - nvidia.com/gpu=all
+    ports:
+      - "127.0.0.1:8033:8000"
+    volumes:
+      - ./model:/model:ro
+      - ./runtime:/runtime
+    environment:
+      HOME: /runtime
+      XDG_CACHE_HOME: /runtime/cache
+      HF_HOME: /runtime/cache/huggingface
+      VLLM_CACHE_ROOT: /runtime/cache/vllm
+      TRITON_CACHE_DIR: /runtime/cache/triton
+      VLLM_USE_DEEP_GEMM: "0"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    shm_size: 2g
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - /model
+      - --served-model-name
+      - nemotron-cascade-3
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "${LOCAL_LLM_CONTEXT:-262144}"
+      - --max-num-seqs
+      - "1"
+      - --max-num-batched-tokens
+      - "4096"
+      - --gpu-memory-utilization
+      - "${LOCAL_LLM_MEMORY:-0.62}"
+      - --enable-prefix-caching
+      - --mamba-backend
+      - flashinfer
+      - --mamba-cache-mode
+      - align
+      - --mamba-ssm-cache-dtype
+      - float32
+      - --reasoning-parser
+      - nano_v3
+      - --reasoning-parser-plugin
+      - /model/scripts/nano_v3_reasoning_parser.py
+      - --trust-remote-code
+      - --tool-call-parser
+      - qwen3_coder
+      - --enable-auto-tool-choice
+      - --default-chat-template-kwargs
+      - '{"enable_thinking":true,"truncate_history_thinking":false}'
+      - --generation-config
+      - vllm
+      - --override-generation-config
+      - '{"temperature":1.0,"top_p":0.95,"top_k":-1}'

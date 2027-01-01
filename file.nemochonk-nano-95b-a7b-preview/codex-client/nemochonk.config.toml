@@ -1,0 +1,21 @@
+model = "nemochonk-nano-95b-a7b-preview"
+model_provider = "nemochonk_spark"
+model_catalog_json = "nemochonk-models.json"
+model_context_window = 262144
+model_reasoning_effort = "high"
+web_search = "disabled"
+
+[model_providers.nemochonk_spark]
+name = "NemoChonk Nano 95B A7B Preview MXFP4 on DGX Spark"
+base_url = "http://127.0.0.1:8040/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+
+[features]
+apps = false
+plugins = false
+cli_daybreak = false
+
+[agents]
+enabled = false

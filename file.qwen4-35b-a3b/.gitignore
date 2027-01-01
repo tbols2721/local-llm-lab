@@ -1,0 +1,6 @@
+model/
+runtime/
+
+
+*download.log
+__pycache__/

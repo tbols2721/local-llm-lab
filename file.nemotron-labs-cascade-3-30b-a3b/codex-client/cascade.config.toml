@@ -1,0 +1,21 @@
+model = "nemotron-cascade-3"
+model_provider = "cascade_spark"
+model_catalog_json = "cascade-models.json"
+model_context_window = 262144
+model_reasoning_effort = "high"
+web_search = "disabled"
+
+[model_providers.cascade_spark]
+name = "Nemotron Cascade 3 on DGX Spark"
+base_url = "http://127.0.0.1:8033/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+
+[features]
+apps = false
+plugins = false
+cli_daybreak = false
+
+[agents]
+enabled = false

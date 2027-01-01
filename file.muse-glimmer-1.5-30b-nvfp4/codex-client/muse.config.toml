@@ -1,0 +1,21 @@
+model = "muse-glimmer-1.5"
+model_provider = "muse_spark"
+model_catalog_json = "muse-models.json"
+model_context_window = 262144
+model_reasoning_effort = "high"
+web_search = "disabled"
+
+[model_providers.muse_spark]
+name = "Muse Glimmer 1.5 on DGX Spark"
+base_url = "http://127.0.0.1:8034/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+
+[features]
+apps = false
+plugins = false
+cli_daybreak = false
+
+[agents]
+enabled = false

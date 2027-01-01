@@ -1,0 +1,33 @@
+# Downloads, generated serving files and local state
+model/
+assistant/
+runtime/
+*.safetensors
+*.gguf
+*.pt
+*.bin
+*.ckpt
+*.log
+*.err
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.env
+.env.*
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+.ssh/
+.netrc
+auth.json
+/muse-dflash-research/
+
+# Private generated results and archives
+reports/
+sweep/
+*.jsonl
+*.tar.gz
+*.zip

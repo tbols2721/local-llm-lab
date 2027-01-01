@@ -1,0 +1,21 @@
+model = "qwen4-35b-a3b"
+model_provider = "qwen4_spark"
+model_catalog_json = "qwen4-models.json"
+model_context_window = 262144
+model_reasoning_effort = "high"
+web_search = "disabled"
+
+[model_providers.qwen4_spark]
+name = "Qwen4 35B A3B BF16 on DGX Spark"
+base_url = "http://127.0.0.1:8036/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+
+[features]
+apps = false
+plugins = false
+cli_daybreak = false
+
+[agents]
+enabled = false
