@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tomllib
 
-SCOPE = ['.github/', 'file.', 'model_context.py', 'tests/', 'README.md']
+SCOPE = ['AGENTS.md', '.github/', 'file.', 'model_context.py', 'tests/', 'README.md']
 TEXT_SUFFIXES = {'.py', '.sh', '.bash', '.json', '.ipynb', '.toml', '.yaml',
                  '.yml', '.md', '.txt', '.tsv', '.html', '.js', '.css', '.c', '.h'}
 SIGNATURES = {
